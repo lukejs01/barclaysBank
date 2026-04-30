@@ -11,4 +11,7 @@ public interface UserAuthRepository extends JpaRepository<UserAuth, Integer> {
 
     @Query(value = "select * from user_auth ua where ua.username = :username and ua.password = :password", nativeQuery = true)
     UserAuth fetchUserAuthByUsernameAndPassword(@Param("username") String username, @Param("password") String password);
+
+    @Query(value = "select ua.user_id from user_auth ua where ua.username = :username" , nativeQuery = true)
+    int fetchUserIdByUsername(@Param("username") String username);
 }

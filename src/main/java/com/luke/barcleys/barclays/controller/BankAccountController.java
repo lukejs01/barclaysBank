@@ -2,6 +2,7 @@ package com.luke.barcleys.barclays.controller;
 
 import com.luke.barcleys.barclays.processor.BankAccountProcessor;
 import com.luke.barcleys.barclays.request.CreateBankAccountRequest;
+import com.luke.barcleys.barclays.request.CreateTransactionRequest;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -22,5 +23,15 @@ public class BankAccountController {
     public ResponseEntity<?> getAllAccounts()
     {
         return bankAccountProcessor.getAllBankAccounts();
+    }
+
+    @GetMapping(value = "/{accountNumber}")
+    public ResponseEntity<?> getBankAccount(@PathVariable("accountNumber") String accountNumber) {
+        return bankAccountProcessor.getBankAccountByAccountNumber(accountNumber);
+    }
+
+    @PostMapping(value = "/{accountNumber}/transactions")
+    public ResponseEntity<?> createTransaction(@PathVariable("accountNumber") String accountNumber, @Valid @RequestBody CreateTransactionRequest createTransactionRequest) {
+        return bankAccountProcessor.createTransaction(accountNumber,  createTransactionRequest);
     }
 }

@@ -19,4 +19,8 @@ public class BankAccountService {
     public List<BankAccount> getAllBankAccounts() {
         return bankAccountRepository.findAll();
     }
+
+    public BankAccount getBankAccountByAccountNumber(String accountNumber) {
+        return bankAccountRepository.findByAccountNumber(accountNumber);
+    }
 }

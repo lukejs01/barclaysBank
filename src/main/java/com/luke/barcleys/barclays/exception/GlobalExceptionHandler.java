@@ -30,4 +30,25 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(e.getMessage(),
                 HttpStatus.NOT_FOUND.value()));
     }
+
+    @ExceptionHandler(value = BankAccountNotFoundException.class)
+    public ResponseEntity<?> handleBankAccountNotFoundException(BankAccountNotFoundException e) {
+        log.error("Bank account could not be found: {}", e.getMessage());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorResponse(e.getMessage(),
+                HttpStatus.NOT_FOUND.value()));
+    }
+
+    @ExceptionHandler(value = InvalidTransactionTypeException.class)
+    public ResponseEntity<?> handleInvalidTransactionTypeException(InvalidTransactionTypeException e) {
+        log.error("Invalid transaction type in request: {}", e.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new ErrorResponse(e.getMessage(),
+                HttpStatus.BAD_REQUEST.value()));
+    }
+
+    @ExceptionHandler(value = InsufficientFundsException.class)
+    public ResponseEntity<?> handleInsufficientFundsException(InsufficientFundsException e) {
+        log.error("Insufficient founds for relevant account: {}", e.getMessage());
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(new ErrorResponse(e.getMessage(),
+                HttpStatus.UNPROCESSABLE_ENTITY.value()));
+    }
 }
